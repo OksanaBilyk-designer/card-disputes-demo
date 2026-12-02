@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Usability-testing overlay — ported from admin-fe
+   src/prototypes/shared/testing-template (React) to static CSS/JS.
+   Yellow panel pinned top-right: welcome → tasks → SEQ rating → UMUX → thanks.
+   Self-contained; own font/colors (not the prototype's tokens) to match the
+   original testing template exactly.
+   ========================================================================== */
+.tov-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  color: #1a1a1a;
+}
+
+.tov-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  pointer-events: auto;
+  animation: tov-fadeIn 180ms ease-out;
+  transition: opacity 250ms ease-in-out;
+}
+
+.tov-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 327px;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+  pointer-events: auto;
+  box-sizing: border-box;
+  /* Slide in/out from the right — 250ms ease-in-out. */
+  transition: transform 250ms ease-in-out, opacity 250ms ease-in-out;
+  transform: translateX(0);
+  opacity: 1;
+}
+/* Off-screen state (start position and exit target). */
+.tov-panel--out {
+  transform: translateX(calc(100% + 20px));
+  opacity: 0;
+}
+.tov-panel--wide { width: 380px; }
+.tov-panel--yellow { background: #FFE992; }
+.tov-panel--green { background: #D6F5E0; }
+
+.tov-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #1a1a1a;
+}
+.tov-close:hover { background: rgba(0, 0, 0, 0.08); }
+
+.tov-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.tov-emoji { font-size: 36px; line-height: 1; margin-bottom: 8px; }
+.tov-title { font-size: 22px; font-weight: 700; margin: 0 0 8px 0; }
+.tov-body {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 0 0 16px 0;
+  white-space: pre-line;
+}
+.tov-label { font-weight: 700; }
+.tov-body-emph {
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+  white-space: pre-line;
+}
+.tov-steps { font-size: 15px; line-height: 1.5; margin: 0 0 16px 0; padding-left: 22px; }
+.tov-steps li { margin-bottom: 4px; }
+
+.tov-btn-primary {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #3D5AFE;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tov-btn-primary:hover:not(:disabled) { background: #2f4ae0; }
+.tov-btn-primary:disabled { background: rgba(61, 90, 254, 0.35); cursor: not-allowed; }
+
+.tov-btn-secondary {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #1a1a1a;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+}
+.tov-btn-secondary:hover { background: rgba(255, 255, 255, 0.9); }
+
+.tov-question { font-size: 15px; font-weight: 600; margin: 12px 0 12px 0; }
+
+.tov-rating-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+.tov-rating-scale {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.tov-rating-btn {
+  height: 36px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  color: #1a1a1a;
+}
+.tov-rating-btn:hover { background: #fafafa; }
+.tov-rating-btn--active { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+
+.tov-umux-item { margin-bottom: 18px; }
+.tov-umux-prompt { font-size: 14px; font-weight: 500; margin: 0 0 8px 0; line-height: 1.4; }
+
+.tov-center { text-align: center; }
+.tov-subtitle { font-size: 14px; text-align: center; margin: 12px 0 0 0; }
+.tov-check-circle {
+  width: 56px;
+  height: 56px;
+  border: 3px solid #16a34a;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px auto;
+  color: #16a34a;
+}
+
+.tov-pin {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #FFE992;
+  border: 2px solid #1a1a1a;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
+  pointer-events: auto;
+}
+.tov-pin:hover { transform: scale(1.05); }
+.tov-pin--green { background: #D6F5E0; }
+
+@keyframes tov-fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tov-popIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Confetti burst on the thanks screen. Pieces fall from the top of the
+   viewport, drift horizontally, rotate, and fade at the end. */
+.tov-confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10000;
+}
+.tov-confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: tov-confettiFall linear forwards;
+  will-change: transform, opacity;
+}
+@keyframes tov-confettiFall {
+  0%   { transform: translate3d(0, -20px, 0) rotate(0deg); opacity: 0; }
+  10%  { opacity: 1; }
+  100% { transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(var(--spin, 720deg)); opacity: 0; }
+}
