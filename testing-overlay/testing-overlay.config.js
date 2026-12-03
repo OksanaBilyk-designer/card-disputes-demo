@@ -8,7 +8,7 @@ window.TOV_CONFIG = {
   tasks: [
     {
       context:
-        'You visited a dentist and paid $400 for treatment. However, the service charge is supposed to be $200, not $400. You want to report a problem with this transaction.',
+        'You visited a dentist and paid $400 for treatment. However, the service charge is supposed to be $200, not $400. You called the dentist’s office about it, but they said the problem is not on their side and did not fix the charge. You want to report a problem with this transaction.',
       steps: [
         'Think out loud as you go.',
         'Report a problem with this transaction and submit your report.',
